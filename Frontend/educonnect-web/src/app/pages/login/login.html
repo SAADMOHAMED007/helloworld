@@ -1,0 +1,104 @@
+<main class="login-page">
+  <section class="hero">
+    <div class="hero-brand">
+      <span class="brand-mark">EC</span>
+      <span>
+        <strong>EduConnect</strong>
+        <small>Portail universitaire</small>
+      </span>
+    </div>
+
+    <div class="hero-copy">
+      <h1>Votre semestre sur EduConnect</h1>
+      <p>Retrouvez vos examens, vos résultats et les offres de stage du campus avec votre compte universitaire.</p>
+    </div>
+
+    <ul class="features">
+      <li><span>01</span> Calendrier des examens</li>
+      <li><span>02</span> Notes et résultats publiés</li>
+      <li><span>03</span> Stages et candidatures</li>
+    </ul>
+  </section>
+
+  <section class="panel">
+    <div class="panel-card">
+      <header>
+        <h2>Connexion</h2>
+        <p class="muted">{{ environment.authMode === 'keycloak' ? 'Utilisez les identifiants fournis par votre établissement.' : 'Choisissez votre profil de démonstration.' }}</p>
+      </header>
+
+      @if (environment.authMode === 'keycloak') {
+        @if (error()) { <p class="alert alert-error" role="alert">{{ error() }}</p> }
+        <button class="btn btn-primary btn-block" type="button" [disabled]="loading()" (click)="loginKeycloak()">
+          {{ loading() ? 'Connexion en cours…' : 'Se connecter avec Keycloak' }}
+        </button>
+        <a class="clubs-link" [href]="environment.clubsUrl">Consulter les clubs universitaires ↗</a>
+      } @else {
+        <div class="quick-accounts">
+          <button type="button" class="quick" (click)="useAccount('ENSEIGNANT', 'prof.dev')">
+            <strong>Enseignant</strong>
+            <small>prof.dev</small>
+          </button>
+          <button type="button" class="quick" (click)="useAccount('ADMIN', 'admin.dev')">
+            <strong>Administrateur</strong>
+            <small>admin.dev</small>
+          </button>
+          <button type="button" class="quick" (click)="useAccount('ETUDIANT', 'etudiant.dev', 10, 'GL3-A')">
+            <strong>Étudiant</strong>
+            <small>#10 · GL3-A</small>
+          </button>
+        </div>
+
+        <form [formGroup]="form" (ngSubmit)="submit()" class="login-form">
+          <div class="field">
+            <label for="username">Identifiant</label>
+            <input id="username" class="input" formControlName="username" autocomplete="username" />
+            @if (form.controls.username.touched && form.controls.username.invalid) {
+              <span class="field-error">Identifiant requis (2 caractères minimum).</span>
+            }
+          </div>
+
+          <div class="field">
+            <label for="role">Rôle</label>
+            <select id="role" class="select" formControlName="role">
+              <option value="ENSEIGNANT">Enseignant</option>
+              <option value="ADMIN">Administrateur</option>
+              <option value="ETUDIANT">Étudiant</option>
+            </select>
+          </div>
+
+          @if (isStudentRole()) {
+            <div class="form-row">
+              <div class="field">
+                <label for="etudiantId">Identifiant étudiant</label>
+                <input id="etudiantId" class="input" formControlName="etudiantId" inputmode="numeric" />
+              </div>
+              <div class="field">
+                <label for="classe">Classe</label>
+                <input id="classe" class="input" formControlName="classe" placeholder="GL3-A" />
+              </div>
+            </div>
+            <p class="hint">
+              Ces valeurs sont ajoutées comme claims signés au jeton dev. Le backend ne fait
+              jamais confiance à un identifiant envoyé par le navigateur.
+            </p>
+          }
+
+          @if (error()) {
+            <div class="alert alert-error">{{ error() }}</div>
+          }
+
+          <button class="btn btn-primary btn-block" type="submit" [disabled]="loading()">
+            @if (loading()) { <span class="spinner spinner-sm"></span> }
+            Se connecter
+          </button>
+        </form>
+
+        <p class="muted small">
+          Mode développement : l'endpoint <code>/api/dev/token</code> n'existe que si le profil
+          Spring <code>dev</code> est actif.
+        </p>
+      }
+    </div>
+  </section>
+</main>

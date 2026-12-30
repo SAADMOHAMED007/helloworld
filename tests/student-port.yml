@@ -1,0 +1,4 @@
+services:
+  student-service:
+    environment:
+      SERVER_PORT: 18082

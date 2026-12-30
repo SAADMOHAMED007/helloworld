@@ -1,0 +1,1491 @@
+{
+  "info": {
+    "name": "EduConnect • API locales",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{token}}",
+        "type": "string"
+      }
+    ]
+  },
+  "item": [
+    {
+      "name": "analytics-service",
+      "item": [
+        {
+          "name": "GET /api/analytics/reports",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{gateway}}/analytics-service/api/analytics/reports",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "analytics-service",
+                "api",
+                "analytics",
+                "reports"
+              ],
+              "query": [
+                {
+                  "key": "domaine",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "date_debut",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "date_fin",
+                  "value": "",
+                  "disabled": true
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "GET /api/analytics/reports/{id_rapport}",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{gateway}}/analytics-service/api/analytics/reports/{{id_rapport}}",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "analytics-service",
+                "api",
+                "analytics",
+                "reports",
+                "{{id_rapport}}"
+              ],
+              "query": []
+            }
+          }
+        },
+        {
+          "name": "GET /api/analytics/indicators",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{gateway}}/analytics-service/api/analytics/indicators",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "analytics-service",
+                "api",
+                "analytics",
+                "indicators"
+              ],
+              "query": [
+                {
+                  "key": "domaine",
+                  "value": "",
+                  "disabled": true
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "GET /api/analytics/compare",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{gateway}}/analytics-service/api/analytics/compare?rapport1={{rapport1}}&rapport2={{rapport2}}",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "analytics-service",
+                "api",
+                "analytics",
+                "compare"
+              ],
+              "query": [
+                {
+                  "key": "rapport1",
+                  "value": "{{rapport1}}",
+                  "disabled": false
+                },
+                {
+                  "key": "rapport2",
+                  "value": "{{rapport2}}",
+                  "disabled": false
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "GET /api/analytics/reports/{id_rapport}/pdf",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{gateway}}/analytics-service/api/analytics/reports/{{id_rapport}}/pdf",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "analytics-service",
+                "api",
+                "analytics",
+                "reports",
+                "{{id_rapport}}",
+                "pdf"
+              ],
+              "query": []
+            }
+          }
+        },
+        {
+          "name": "GET /",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{gateway}}/analytics-service/",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "analytics-service",
+                ""
+              ],
+              "query": []
+            }
+          }
+        },
+        {
+          "name": "GET /health",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{gateway}}/analytics-service/health",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "analytics-service",
+                "health"
+              ],
+              "query": []
+            }
+          }
+        },
+        {
+          "name": "GET /api/analytics/internships",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{gateway}}/analytics-service/api/analytics/internships",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "analytics-service",
+                "api",
+                "analytics",
+                "internships"
+              ],
+              "query": []
+            }
+          }
+        },
+        {
+          "name": "GET /api/analytics/students",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{gateway}}/analytics-service/api/analytics/students",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "analytics-service",
+                "api",
+                "analytics",
+                "students"
+              ],
+              "query": []
+            }
+          }
+        },
+        {
+          "name": "GET /api/analytics/exams",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{gateway}}/analytics-service/api/analytics/exams",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "analytics-service",
+                "api",
+                "analytics",
+                "exams"
+              ],
+              "query": []
+            }
+          }
+        },
+        {
+          "name": "GET /api/analytics/clubs",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{gateway}}/analytics-service/api/analytics/clubs",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "analytics-service",
+                "api",
+                "analytics",
+                "clubs"
+              ],
+              "query": []
+            }
+          }
+        },
+        {
+          "name": "GET /api/analytics/dashboard",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{gateway}}/analytics-service/api/analytics/dashboard",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "analytics-service",
+                "api",
+                "analytics",
+                "dashboard"
+              ],
+              "query": []
+            }
+          }
+        },
+        {
+          "name": "POST /api/analytics/reports/{domaine}",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{gateway}}/analytics-service/api/analytics/reports/{{domaine}}",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "analytics-service",
+                "api",
+                "analytics",
+                "reports",
+                "{{domaine}}"
+              ],
+              "query": []
+            }
+          }
+        },
+        {
+          "name": "GET /api/analytics/events",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{gateway}}/analytics-service/api/analytics/events",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "analytics-service",
+                "api",
+                "analytics",
+                "events"
+              ],
+              "query": []
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "club-service",
+      "item": [
+        {
+          "name": "GET /api/clubs/{id}",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{gateway}}/club-service/api/clubs/{{clubsId}}",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "club-service",
+                "api",
+                "clubs",
+                "{{clubsId}}"
+              ],
+              "query": []
+            }
+          }
+        },
+        {
+          "name": "PUT /api/clubs/{id}",
+          "request": {
+            "method": "PUT",
+            "url": {
+              "raw": "{{gateway}}/club-service/api/clubs/{{clubsId}}",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "club-service",
+                "api",
+                "clubs",
+                "{{clubsId}}"
+              ],
+              "query": []
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nom\": \"Robotique\",\n  \"description\": \"Atelier du campus\",\n  \"categorie\": \"Sciences\",\n  \"statut\": \"ACTIF\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "DELETE /api/clubs/{id}",
+          "request": {
+            "method": "DELETE",
+            "url": {
+              "raw": "{{gateway}}/club-service/api/clubs/{{clubsId}}",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "club-service",
+                "api",
+                "clubs",
+                "{{clubsId}}"
+              ],
+              "query": []
+            }
+          }
+        },
+        {
+          "name": "GET /api/clubs",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{gateway}}/club-service/api/clubs",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "club-service",
+                "api",
+                "clubs"
+              ],
+              "query": []
+            }
+          }
+        },
+        {
+          "name": "POST /api/clubs",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{gateway}}/club-service/api/clubs",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "club-service",
+                "api",
+                "clubs"
+              ],
+              "query": []
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nom\": \"Robotique\",\n  \"description\": \"Atelier du campus\",\n  \"categorie\": \"Sciences\",\n  \"statut\": \"ACTIF\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "GET /api/adhesions",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{gateway}}/club-service/api/adhesions",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "club-service",
+                "api",
+                "adhesions"
+              ],
+              "query": [
+                {
+                  "key": "etudiantId",
+                  "value": "",
+                  "disabled": true
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "POST /api/adhesions",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{gateway}}/club-service/api/adhesions",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "club-service",
+                "api",
+                "adhesions"
+              ],
+              "query": []
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"clubId\": 1,\n  \"etudiantId\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "PATCH /api/adhesions/{id}/statut",
+          "request": {
+            "method": "PATCH",
+            "url": {
+              "raw": "{{gateway}}/club-service/api/adhesions/{{adhesionsId}}/statut",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "club-service",
+                "api",
+                "adhesions",
+                "{{adhesionsId}}",
+                "statut"
+              ],
+              "query": []
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"statut\": \"ACCEPTEE\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "GET /api/clubs/{id}/adhesions",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{gateway}}/club-service/api/clubs/{{clubsId}}/adhesions",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "club-service",
+                "api",
+                "clubs",
+                "{{clubsId}}",
+                "adhesions"
+              ],
+              "query": []
+            }
+          }
+        },
+        {
+          "name": "GET /api/clubs/stats",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{gateway}}/club-service/api/clubs/stats",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "club-service",
+                "api",
+                "clubs",
+                "stats"
+              ],
+              "query": []
+            }
+          }
+        },
+        {
+          "name": "GET /api/clubs/categorie/{categorie}",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{gateway}}/club-service/api/clubs/categorie/{{categorie}}",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "club-service",
+                "api",
+                "clubs",
+                "categorie",
+                "{{categorie}}"
+              ],
+              "query": []
+            }
+          }
+        },
+        {
+          "name": "GET /api/adhesions/{id}",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{gateway}}/club-service/api/adhesions/{{adhesionsId}}",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "club-service",
+                "api",
+                "adhesions",
+                "{{adhesionsId}}"
+              ],
+              "query": []
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "exam-service",
+      "item": [
+        {
+          "name": "GET /api/resultats/{id}",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{gateway}}/exam-service/api/resultats/{{resultatsId}}",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "exam-service",
+                "api",
+                "resultats",
+                "{{resultatsId}}"
+              ],
+              "query": []
+            }
+          }
+        },
+        {
+          "name": "PUT /api/resultats/{id}",
+          "request": {
+            "method": "PUT",
+            "url": {
+              "raw": "{{gateway}}/exam-service/api/resultats/{{resultatsId}}",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "exam-service",
+                "api",
+                "resultats",
+                "{{resultatsId}}"
+              ],
+              "query": []
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"note\": 15\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "GET /api/examens/{id}",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{gateway}}/exam-service/api/examens/{{examensId}}",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "exam-service",
+                "api",
+                "examens",
+                "{{examensId}}"
+              ],
+              "query": []
+            }
+          }
+        },
+        {
+          "name": "PUT /api/examens/{id}",
+          "request": {
+            "method": "PUT",
+            "url": {
+              "raw": "{{gateway}}/exam-service/api/examens/{{examensId}}",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "exam-service",
+                "api",
+                "examens",
+                "{{examensId}}"
+              ],
+              "query": []
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"matiere\": \"Architecture\",\n  \"dateExamen\": \"2030-05-15\",\n  \"heureDebut\": \"10:00\",\n  \"dureeMinutes\": 90,\n  \"salle\": \"B12\",\n  \"classe\": \"GL3-A\",\n  \"typeExamen\": \"FINAL\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "DELETE /api/examens/{id}",
+          "request": {
+            "method": "DELETE",
+            "url": {
+              "raw": "{{gateway}}/exam-service/api/examens/{{examensId}}",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "exam-service",
+                "api",
+                "examens",
+                "{{examensId}}"
+              ],
+              "query": []
+            }
+          }
+        },
+        {
+          "name": "POST /api/resultats",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{gateway}}/exam-service/api/resultats",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "exam-service",
+                "api",
+                "resultats"
+              ],
+              "query": []
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"examenId\": 1,\n  \"etudiantId\": 1,\n  \"note\": 15\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "GET /api/examens",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{gateway}}/exam-service/api/examens",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "exam-service",
+                "api",
+                "examens"
+              ],
+              "query": [
+                {
+                  "key": "matiere",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "classe",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "date",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "typeExamen",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "type",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "q",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "recherche",
+                  "value": "",
+                  "disabled": true
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "POST /api/examens",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{gateway}}/exam-service/api/examens",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "exam-service",
+                "api",
+                "examens"
+              ],
+              "query": []
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"matiere\": \"Architecture\",\n  \"dateExamen\": \"2030-05-15\",\n  \"heureDebut\": \"10:00\",\n  \"dureeMinutes\": 90,\n  \"salle\": \"B12\",\n  \"classe\": \"GL3-A\",\n  \"typeExamen\": \"FINAL\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "PATCH /api/resultats/{id}/publier",
+          "request": {
+            "method": "PATCH",
+            "url": {
+              "raw": "{{gateway}}/exam-service/api/resultats/{{resultatsId}}/publier",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "exam-service",
+                "api",
+                "resultats",
+                "{{resultatsId}}",
+                "publier"
+              ],
+              "query": []
+            }
+          }
+        },
+        {
+          "name": "GET /api/resultats/etudiant/{id}",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{gateway}}/exam-service/api/resultats/etudiant/{{resultatsId}}",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "exam-service",
+                "api",
+                "resultats",
+                "etudiant",
+                "{{resultatsId}}"
+              ],
+              "query": []
+            }
+          }
+        },
+        {
+          "name": "GET /api/examens/{id}/statistiques",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{gateway}}/exam-service/api/examens/{{examensId}}/statistiques",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "exam-service",
+                "api",
+                "examens",
+                "{{examensId}}",
+                "statistiques"
+              ],
+              "query": []
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "internship-service",
+      "item": [
+        {
+          "name": "GET /api/offres/{id}",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{gateway}}/internship-service/api/offres/{{offresId}}",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "internship-service",
+                "api",
+                "offres",
+                "{{offresId}}"
+              ],
+              "query": []
+            }
+          }
+        },
+        {
+          "name": "PUT /api/offres/{id}",
+          "request": {
+            "method": "PUT",
+            "url": {
+              "raw": "{{gateway}}/internship-service/api/offres/{{offresId}}",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "internship-service",
+                "api",
+                "offres",
+                "{{offresId}}"
+              ],
+              "query": []
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"titre\": \"Développement web\",\n  \"entreprise\": \"Campus\",\n  \"description\": \"Atelier du campus\",\n  \"domaine\": \"Web\",\n  \"localisation\": \"Tunis\",\n  \"dureeMois\": 3,\n  \"dateLimite\": \"2030-12-31\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "DELETE /api/offres/{id}",
+          "request": {
+            "method": "DELETE",
+            "url": {
+              "raw": "{{gateway}}/internship-service/api/offres/{{offresId}}",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "internship-service",
+                "api",
+                "offres",
+                "{{offresId}}"
+              ],
+              "query": []
+            }
+          }
+        },
+        {
+          "name": "PUT /api/offres/{id}/publier",
+          "request": {
+            "method": "PUT",
+            "url": {
+              "raw": "{{gateway}}/internship-service/api/offres/{{offresId}}/publier",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "internship-service",
+                "api",
+                "offres",
+                "{{offresId}}",
+                "publier"
+              ],
+              "query": []
+            }
+          }
+        },
+        {
+          "name": "GET /api/candidatures/{id}",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{gateway}}/internship-service/api/candidatures/{{candidaturesId}}",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "internship-service",
+                "api",
+                "candidatures",
+                "{{candidaturesId}}"
+              ],
+              "query": []
+            }
+          }
+        },
+        {
+          "name": "PUT /api/candidatures/{id}",
+          "request": {
+            "method": "PUT",
+            "url": {
+              "raw": "{{gateway}}/internship-service/api/candidatures/{{candidaturesId}}",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "internship-service",
+                "api",
+                "candidatures",
+                "{{candidaturesId}}"
+              ],
+              "query": []
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"etudiantId\": 1,\n  \"cvUrl\": \"https://example.org/cv.pdf\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "DELETE /api/candidatures/{id}",
+          "request": {
+            "method": "DELETE",
+            "url": {
+              "raw": "{{gateway}}/internship-service/api/candidatures/{{candidaturesId}}",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "internship-service",
+                "api",
+                "candidatures",
+                "{{candidaturesId}}"
+              ],
+              "query": []
+            }
+          }
+        },
+        {
+          "name": "PUT /api/candidatures/{id}/refuser",
+          "request": {
+            "method": "PUT",
+            "url": {
+              "raw": "{{gateway}}/internship-service/api/candidatures/{{candidaturesId}}/refuser",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "internship-service",
+                "api",
+                "candidatures",
+                "{{candidaturesId}}",
+                "refuser"
+              ],
+              "query": []
+            }
+          }
+        },
+        {
+          "name": "PUT /api/candidatures/{id}/accepter",
+          "request": {
+            "method": "PUT",
+            "url": {
+              "raw": "{{gateway}}/internship-service/api/candidatures/{{candidaturesId}}/accepter",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "internship-service",
+                "api",
+                "candidatures",
+                "{{candidaturesId}}",
+                "accepter"
+              ],
+              "query": []
+            }
+          }
+        },
+        {
+          "name": "GET /api/offres",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{gateway}}/internship-service/api/offres",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "internship-service",
+                "api",
+                "offres"
+              ],
+              "query": []
+            }
+          }
+        },
+        {
+          "name": "POST /api/offres",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{gateway}}/internship-service/api/offres",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "internship-service",
+                "api",
+                "offres"
+              ],
+              "query": []
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"titre\": \"Développement web\",\n  \"entreprise\": \"Campus\",\n  \"description\": \"Atelier du campus\",\n  \"domaine\": \"Web\",\n  \"localisation\": \"Tunis\",\n  \"dureeMois\": 3,\n  \"dateLimite\": \"2030-12-31\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "POST /api/candidatures/offre/{offreId}",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{gateway}}/internship-service/api/candidatures/offre/{{offreId}}",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "internship-service",
+                "api",
+                "candidatures",
+                "offre",
+                "{{offreId}}"
+              ],
+              "query": []
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"etudiantId\": 1,\n  \"cvUrl\": \"https://example.org/cv.pdf\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "GET /api/instance",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{gateway}}/internship-service/api/instance",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "internship-service",
+                "api",
+                "instance"
+              ],
+              "query": []
+            }
+          }
+        },
+        {
+          "name": "GET /api/candidatures",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{gateway}}/internship-service/api/candidatures",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "internship-service",
+                "api",
+                "candidatures"
+              ],
+              "query": []
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "student-service",
+      "item": [
+        {
+          "name": "GET /api/etudiants/{id}",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{gateway}}/student-service/api/etudiants/{{etudiantsId}}",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "student-service",
+                "api",
+                "etudiants",
+                "{{etudiantsId}}"
+              ],
+              "query": []
+            }
+          }
+        },
+        {
+          "name": "PUT /api/etudiants/{id}",
+          "request": {
+            "method": "PUT",
+            "url": {
+              "raw": "{{gateway}}/student-service/api/etudiants/{{etudiantsId}}",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "student-service",
+                "api",
+                "etudiants",
+                "{{etudiantsId}}"
+              ],
+              "query": []
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"matricule\": \"DEMO-001\",\n  \"nom\": \"Ben Ali\",\n  \"prenom\": \"Ahmed\",\n  \"email\": \"student@example.com\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "DELETE /api/etudiants/{id}",
+          "request": {
+            "method": "DELETE",
+            "url": {
+              "raw": "{{gateway}}/student-service/api/etudiants/{{etudiantsId}}",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "student-service",
+                "api",
+                "etudiants",
+                "{{etudiantsId}}"
+              ],
+              "query": []
+            }
+          }
+        },
+        {
+          "name": "PUT /api/dossiers/{id}",
+          "request": {
+            "method": "PUT",
+            "url": {
+              "raw": "{{gateway}}/student-service/api/dossiers/{{dossiersId}}",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "student-service",
+                "api",
+                "dossiers",
+                "{{dossiersId}}"
+              ],
+              "query": []
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"niveau\": \"Licence 3\",\n  \"specialite\": \"Informatique\",\n  \"classe\": \"GL3-A\",\n  \"anneeUniversitaire\": \"2026-2027\",\n  \"statut\": \"ACTIF\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "DELETE /api/dossiers/{id}",
+          "request": {
+            "method": "DELETE",
+            "url": {
+              "raw": "{{gateway}}/student-service/api/dossiers/{{dossiersId}}",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "student-service",
+                "api",
+                "dossiers",
+                "{{dossiersId}}"
+              ],
+              "query": []
+            }
+          }
+        },
+        {
+          "name": "GET /api/etudiants",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{gateway}}/student-service/api/etudiants",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "student-service",
+                "api",
+                "etudiants"
+              ],
+              "query": []
+            }
+          }
+        },
+        {
+          "name": "POST /api/etudiants",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{gateway}}/student-service/api/etudiants",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "student-service",
+                "api",
+                "etudiants"
+              ],
+              "query": []
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"matricule\": \"DEMO-001\",\n  \"nom\": \"Ben Ali\",\n  \"prenom\": \"Ahmed\",\n  \"email\": \"student@example.com\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "GET /api/etudiants/{id}/dossier",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{gateway}}/student-service/api/etudiants/{{etudiantsId}}/dossier",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "student-service",
+                "api",
+                "etudiants",
+                "{{etudiantsId}}",
+                "dossier"
+              ],
+              "query": []
+            }
+          }
+        },
+        {
+          "name": "POST /api/etudiants/{id}/dossier",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{gateway}}/student-service/api/etudiants/{{etudiantsId}}/dossier",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "student-service",
+                "api",
+                "etudiants",
+                "{{etudiantsId}}",
+                "dossier"
+              ],
+              "query": []
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"niveau\": \"Licence 3\",\n  \"specialite\": \"Informatique\",\n  \"classe\": \"GL3-A\",\n  \"anneeUniversitaire\": \"2026-2027\",\n  \"statut\": \"ACTIF\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "GET /api/etudiants/matricule/{matricule}",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{gateway}}/student-service/api/etudiants/matricule/{{matricule}}",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "student-service",
+                "api",
+                "etudiants",
+                "matricule",
+                "{{matricule}}"
+              ],
+              "query": []
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "gateway",
+      "value": "http://localhost:8090"
+    },
+    {
+      "key": "token",
+      "value": ""
+    },
+    {
+      "key": "domaine",
+      "value": "stages"
+    },
+    {
+      "key": "categorie",
+      "value": "Sciences"
+    },
+    {
+      "key": "matricule",
+      "value": "DEMO-001"
+    },
+    {
+      "key": "rapport1",
+      "value": "1"
+    },
+    {
+      "key": "rapport2",
+      "value": "2"
+    },
+    {
+      "key": "id_rapport",
+      "value": "1"
+    },
+    {
+      "key": "clubsId",
+      "value": "1"
+    },
+    {
+      "key": "adhesionsId",
+      "value": "1"
+    },
+    {
+      "key": "resultatsId",
+      "value": "1"
+    },
+    {
+      "key": "examensId",
+      "value": "1"
+    },
+    {
+      "key": "offresId",
+      "value": "1"
+    },
+    {
+      "key": "candidaturesId",
+      "value": "1"
+    },
+    {
+      "key": "offreId",
+      "value": "1"
+    },
+    {
+      "key": "etudiantsId",
+      "value": "1"
+    },
+    {
+      "key": "dossiersId",
+      "value": "1"
+    }
+  ]
+}

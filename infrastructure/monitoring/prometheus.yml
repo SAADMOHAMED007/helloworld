@@ -1,0 +1,69 @@
+global:
+  scrape_interval: 10s
+scrape_configs:
+  - job_name: campus
+    metrics_path: /actuator/prometheus
+    authorization: &collecte
+      type: Scrape
+      credentials_file: /run/metrics/metrics.key
+    static_configs:
+      - targets: ['exam-service:8083']
+        labels: {service: Exam}
+      - targets: ['student-service:8082']
+        labels: {service: Student}
+      - targets: ['club-service:8081']
+        labels: {service: Club}
+      - targets: ['internship-service:8084']
+        labels: {service: Stages}
+      - targets: ['api-gateway:8090']
+        labels: {service: Gateway}
+      - targets: ['eureka-server:8761']
+        labels: {service: Eureka}
+      - targets: ['config-server:8888']
+        labels: {service: Config}
+  - job_name: analytics
+    authorization: *collecte
+    static_configs:
+      - targets: ['analytics-service:8086']
+        labels: {service: Analytics}
+  - job_name: rabbitmq
+    metrics_path: /metrics/per-object
+    static_configs:
+      - targets: ['rabbitmq:15692']
+        labels: {service: RabbitMQ}
+    metric_relabel_configs:
+      - source_labels: [__name__]
+        regex: rabbitmq_queue_(messages_ready|messages_unacked|consumers)
+        action: keep
+  - job_name: keycloak
+    static_configs:
+      - targets: ['keycloak:9000']
+        labels: {service: Keycloak}
+  - job_name: supervision
+    static_configs:
+      - targets: ['localhost:9090']
+        labels: {service: Prometheus}
+      - targets: ['grafana:3000']
+        labels: {service: Grafana}
+      - targets: ['blackbox:9115']
+        labels: {service: Blackbox}
+  - job_name: sondes
+    metrics_path: /probe
+    static_configs:
+      - targets: ['http://frontend-angular/']
+        labels: {service: Angular, module: http_2xx}
+      - targets: ['http://frontend/']
+        labels: {service: React, module: http_2xx}
+      - targets: ['mysql-stages:3306']
+        labels: {service: MySQL, module: tcp_connect}
+      - targets: ['postgres-analytics:5432']
+        labels: {service: PostgreSQL, module: tcp_connect}
+    relabel_configs:
+      - source_labels: [module]
+        target_label: __param_module
+      - source_labels: [__address__]
+        target_label: __param_target
+      - source_labels: [__param_target]
+        target_label: instance
+      - target_label: __address__
+        replacement: blackbox:9115

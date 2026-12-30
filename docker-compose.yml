@@ -1,0 +1,438 @@
+services:
+
+  rabbitmq:
+    image: rabbitmq:4-management
+    environment:
+      RABBITMQ_DEFAULT_USER: ${RABBITMQ_DEFAULT_USER:-educonnect}
+      RABBITMQ_DEFAULT_PASS: ${RABBITMQ_DEFAULT_PASS:-educonnect}
+    ports:
+      - "127.0.0.1:5672:5672"
+      - "127.0.0.1:15672:15672"
+    volumes:
+      - rabbitmq-data:/var/lib/rabbitmq
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+
+  keycloak:
+    restart: unless-stopped
+    image: quay.io/keycloak/keycloak:26.4
+    command: start-dev --import-realm
+    environment:
+      KC_BOOTSTRAP_ADMIN_USERNAME: admin
+      KC_BOOTSTRAP_ADMIN_PASSWORD: ${KC_BOOTSTRAP_ADMIN_PASSWORD:-admin}
+      KC_HOSTNAME: http://localhost:8180
+      KC_HTTP_PORT: 8080
+      KC_METRICS_ENABLED: "true"
+    volumes:
+      - keycloak-data:/opt/keycloak/data
+      - ./infrastructure/keycloak/educonnect-realm.json:/opt/keycloak/data/import/educonnect-realm.json:ro
+    ports:
+      - "127.0.0.1:8180:8080"
+
+  mysql-stages:
+    image: mysql:8.4
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-educonnect}
+      MYSQL_DATABASE: educonnect_stages
+      MYSQL_USER: internship
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:-educonnect}
+    volumes:
+      - stages-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "mysql -h 127.0.0.1 -u internship -p$$MYSQL_PASSWORD educonnect_stages -e 'SELECT 1'"]
+      interval: 10s
+      timeout: 5s
+      retries: 20
+
+  postgres-analytics:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: educonnect_analytics
+      POSTGRES_USER: analytics
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-educonnect}
+    volumes:
+      - analytics-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U analytics -d educonnect_analytics"]
+      interval: 10s
+      timeout: 5s
+      retries: 20
+
+  eureka-server:
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "-o", "/dev/null", "http://localhost:8761/"]
+      interval: 5s
+      timeout: 4s
+      retries: 35
+    build:
+      context: ./Backend/eureka-server
+    volumes:
+      - metrics-key:/run/metrics:ro
+    environment:
+      SPRING_CONFIG_IMPORT: configtree:/run/metrics/
+      MANAGEMENT_ENDPOINTS_WEB_EXPOSURE_INCLUDE: health,prometheus
+      EUREKA_INSTANCE_HOSTNAME: eureka-server
+    ports:
+      - "127.0.0.1:8761:8761"
+
+    depends_on:
+      metrics-init:
+        condition: service_completed_successfully
+
+  config-server:
+    stop_grace_period: 35s
+    build:
+      context: ./Backend/config-server
+    environment:
+      SPRING_CONFIG_IMPORT: configtree:/run/metrics/
+      MANAGEMENT_ENDPOINTS_WEB_EXPOSURE_INCLUDE: health,prometheus
+      EUREKA_URL: http://eureka-server:8761/eureka/
+      EUREKA_INSTANCE_HOSTNAME: config-server
+      CONFIG_REPO_PATH: /repo
+    volumes:
+      - metrics-key:/run/metrics:ro
+      - ./Backend/config-repo:/repo:ro
+    ports:
+      - "127.0.0.1:8888:8888"
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://localhost:8888/actuator/health || exit 1"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    depends_on:
+      metrics-init:
+        condition: service_completed_successfully
+      eureka-server:
+        condition: service_healthy
+
+  student-service:
+    stop_grace_period: 35s
+    build:
+      context: ./Backend/student-service
+      dockerfile: Dockerfile
+    ports:
+      - "127.0.0.1:8082:8082"
+    volumes:
+      - metrics-key:/run/metrics:ro
+      - student-service-data:/app/data
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:h2:file:/app/data/student-service
+      CONFIG_IMPORT: configserver:http://config-server:8888,configtree:/run/metrics/
+      MANAGEMENT_ENDPOINTS_WEB_EXPOSURE_INCLUDE: health,prometheus
+      EUREKA_URL: http://eureka-server:8761/eureka/
+      EUREKA_INSTANCE_HOSTNAME: student-service
+      KEYCLOAK_ISSUER_URI: http://localhost:8180/realms/educonnect
+      KEYCLOAK_JWK_SET_URI: http://keycloak:8080/realms/educonnect/protocol/openid-connect/certs
+    restart: unless-stopped
+
+    depends_on:
+      metrics-init:
+        condition: service_completed_successfully
+      config-server:
+        condition: service_healthy
+      eureka-server:
+        condition: service_healthy
+      keycloak:
+        condition: service_started
+
+  club-service:
+    stop_grace_period: 35s
+    build:
+      context: ./Backend/club-service
+    volumes:
+      - metrics-key:/run/metrics:ro
+      - club-service-data:/app/data
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:h2:file:/app/data/club-service
+      CONFIG_IMPORT: configserver:http://config-server:8888,configtree:/run/metrics/
+      MANAGEMENT_ENDPOINTS_WEB_EXPOSURE_INCLUDE: health,prometheus
+      EUREKA_URL: http://eureka-server:8761/eureka/
+      EUREKA_INSTANCE_HOSTNAME: club-service
+
+      RABBITMQ_HOST: rabbitmq
+      RABBITMQ_PORT: 5672
+      RABBITMQ_USERNAME: ${RABBITMQ_DEFAULT_USER:-educonnect}
+      RABBITMQ_PASSWORD: ${RABBITMQ_DEFAULT_PASS:-educonnect}
+
+      KEYCLOAK_ISSUER_URI: http://localhost:8180/realms/educonnect
+      KEYCLOAK_JWK_SET_URI: http://keycloak:8080/realms/educonnect/protocol/openid-connect/certs
+
+    ports:
+      - "127.0.0.1:8081:8081"
+
+    depends_on:
+      metrics-init:
+        condition: service_completed_successfully
+      rabbitmq:
+        condition: service_healthy
+      keycloak:
+        condition: service_started
+      eureka-server:
+        condition: service_healthy
+      config-server:
+        condition: service_healthy
+      student-service:
+        condition: service_started
+
+  exam-service:
+    stop_grace_period: 35s
+    build:
+      context: ./Backend/exam-service
+
+    volumes:
+      - metrics-key:/run/metrics:ro
+      - exam-service-data:/app/data
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:h2:file:/app/data/exam-service
+      CONFIG_IMPORT: configserver:http://config-server:8888,configtree:/run/metrics/
+      MANAGEMENT_ENDPOINTS_WEB_EXPOSURE_INCLUDE: health,prometheus
+      EUREKA_URL: http://eureka-server:8761/eureka/
+      EUREKA_ENABLED: "true"
+
+      SECURITY_MODE: keycloak
+      KEYCLOAK_ISSUER_URI: http://localhost:8180/realms/educonnect
+      KEYCLOAK_JWK_SET_URI: http://keycloak:8080/realms/educonnect/protocol/openid-connect/certs
+
+
+      RABBITMQ_ENABLED: "true"
+      RABBITMQ_HOST: rabbitmq
+      RABBITMQ_PORT: 5672
+      RABBITMQ_USERNAME: ${RABBITMQ_DEFAULT_USER:-educonnect}
+      RABBITMQ_PASSWORD: ${RABBITMQ_DEFAULT_PASS:-educonnect}
+
+      CORS_ALLOWED_ORIGINS: http://localhost:4200,http://localhost:5173
+
+    ports:
+      - "127.0.0.1:8083:8083"
+
+    depends_on:
+      metrics-init:
+        condition: service_completed_successfully
+      config-server:
+        condition: service_healthy
+      eureka-server:
+        condition: service_healthy
+      keycloak:
+        condition: service_started
+      rabbitmq:
+        condition: service_healthy
+      student-service:
+        condition: service_started
+
+  internship-service:
+    stop_grace_period: 35s
+    build:
+      context: ./Backend/internship-service
+
+    volumes:
+      - metrics-key:/run/metrics:ro
+    environment:
+      CONFIG_IMPORT: configserver:http://config-server:8888,configtree:/run/metrics/
+      MANAGEMENT_ENDPOINTS_WEB_EXPOSURE_INCLUDE: health,prometheus
+      DB_URL: jdbc:mysql://mysql-stages:3306/educonnect_stages
+      DB_USERNAME: internship
+      DB_PASSWORD: ${MYSQL_PASSWORD:-educonnect}
+
+      EUREKA_URL: http://eureka-server:8761/eureka/
+      EUREKA_INSTANCE_HOSTNAME: internship-service
+
+      KEYCLOAK_ISSUER_URI: http://localhost:8180/realms/educonnect
+      KEYCLOAK_JWK_SET_URI: http://keycloak:8080/realms/educonnect/protocol/openid-connect/certs
+
+      RABBITMQ_HOST: rabbitmq
+      RABBITMQ_PORT: 5672
+      RABBITMQ_USERNAME: ${RABBITMQ_DEFAULT_USER:-educonnect}
+      RABBITMQ_PASSWORD: ${RABBITMQ_DEFAULT_PASS:-educonnect}
+
+    ports:
+      - "127.0.0.1:8084:8084"
+
+    depends_on:
+      metrics-init:
+        condition: service_completed_successfully
+      config-server:
+        condition: service_healthy
+      mysql-stages:
+        condition: service_healthy
+      eureka-server:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+      keycloak:
+        condition: service_started
+
+  analytics-service:
+    restart: unless-stopped
+    build:
+      context: ./Backend/analytics-service
+
+    volumes:
+      - metrics-key:/run/metrics:ro
+    environment:
+      DB_HOST: postgres-analytics
+      DB_PORT: 5432
+      DB_NAME: educonnect_analytics
+      DB_USER: analytics
+      DB_PASSWORD: ${POSTGRES_PASSWORD:-educonnect}
+
+      EUREKA_URL: http://eureka-server:8761/eureka/
+      EUREKA_INSTANCE_HOSTNAME: analytics-service
+      GATEWAY_URL: http://api-gateway:8090
+
+      KEYCLOAK_ISSUER_URI: http://localhost:8180/realms/educonnect
+      KEYCLOAK_JWK_SET_URI: http://keycloak:8080/realms/educonnect/protocol/openid-connect/certs
+
+      RABBITMQ_HOST: rabbitmq
+      RABBITMQ_PORT: 5672
+      RABBITMQ_USERNAME: ${RABBITMQ_DEFAULT_USER:-educonnect}
+      RABBITMQ_PASSWORD: ${RABBITMQ_DEFAULT_PASS:-educonnect}
+
+    ports:
+      - "127.0.0.1:8086:8086"
+
+    depends_on:
+      metrics-init:
+        condition: service_completed_successfully
+      postgres-analytics:
+        condition: service_healthy
+      eureka-server:
+        condition: service_healthy
+      api-gateway:
+        condition: service_started
+      rabbitmq:
+        condition: service_healthy
+      keycloak:
+        condition: service_started
+
+  api-gateway:
+    stop_grace_period: 35s
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "-o", "/dev/null", "http://localhost:8090/club-service/api/clubs"]
+      interval: 5s
+      timeout: 4s
+      retries: 35
+    build:
+      context: ./Backend/api-gateway
+
+    volumes:
+      - metrics-key:/run/metrics:ro
+    environment:
+      CONFIG_IMPORT: configserver:http://config-server:8888,configtree:/run/metrics/
+      MANAGEMENT_ENDPOINTS_WEB_EXPOSURE_INCLUDE: health,prometheus
+      EUREKA_URL: http://eureka-server:8761/eureka/
+      EUREKA_INSTANCE_HOSTNAME: api-gateway
+
+      KEYCLOAK_ISSUER_URI: http://localhost:8180/realms/educonnect
+      KEYCLOAK_JWK_SET_URI: http://keycloak:8080/realms/educonnect/protocol/openid-connect/certs
+
+    ports:
+      - "127.0.0.1:8090:8090"
+
+    depends_on:
+      metrics-init:
+        condition: service_completed_successfully
+      config-server:
+        condition: service_healthy
+      eureka-server:
+        condition: service_healthy
+      keycloak:
+        condition: service_started
+      club-service:
+        condition: service_started
+      student-service:
+        condition: service_started
+      internship-service:
+        condition: service_started
+      exam-service:
+        condition: service_started
+
+  frontend:
+    build:
+      context: ./Frontend/educonnect-club
+
+    ports:
+      - "127.0.0.1:5173:80"
+
+    depends_on:
+      api-gateway:
+        condition: service_healthy
+      keycloak:
+        condition: service_started
+
+  frontend-angular:
+    build:
+      context: ./Frontend/educonnect-web
+
+    ports:
+      - "127.0.0.1:4200:80"
+
+    depends_on:
+      api-gateway:
+        condition: service_healthy
+      keycloak:
+        condition: service_started
+
+  metrics-init:
+    image: prom/prometheus:v3.5.0
+    user: "0:0"
+    network_mode: none
+    entrypoint: ["/bin/sh", "-ec"]
+    command:
+      - |
+        if [ ! -s /keys/metrics.key ]; then
+          head -c 32 /dev/urandom | base64 > /keys/key.tmp
+          test -s /keys/key.tmp
+          chmod 444 /keys/key.tmp
+          mv /keys/key.tmp /keys/metrics.key
+        fi
+    volumes:
+      - metrics-key:/keys
+
+  blackbox:
+    image: prom/blackbox-exporter:v0.27.0
+    volumes:
+      - ./infrastructure/monitoring/blackbox.yml:/etc/blackbox_exporter/config.yml:ro
+
+  prometheus:
+    image: prom/prometheus:v3.5.0
+    depends_on:
+      metrics-init:
+        condition: service_completed_successfully
+    volumes:
+      - metrics-key:/run/metrics:ro
+      - ./infrastructure/monitoring/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - prometheus-data:/prometheus
+
+  grafana:
+    image: grafana/grafana:12.1.0
+    depends_on: [prometheus]
+    ports:
+      - "127.0.0.1:3000:3000"
+    environment:
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:-educonnect-local}
+      GF_AUTH_ANONYMOUS_ENABLED: "false"
+      GF_USERS_ALLOW_SIGN_UP: "false"
+      GF_ANALYTICS_REPORTING_ENABLED: "false"
+      GF_ANALYTICS_CHECK_FOR_UPDATES: "false"
+      GF_ANALYTICS_CHECK_FOR_PLUGIN_UPDATES: "false"
+      GF_PLUGINS_PREINSTALL_DISABLED: "true"
+    volumes:
+      - grafana-data:/var/lib/grafana
+      - ./infrastructure/monitoring/provisioning:/etc/grafana/provisioning:ro
+      - ./infrastructure/monitoring/dashboards:/etc/grafana/dashboards:ro
+
+volumes:
+  metrics-key:
+  prometheus-data:
+  grafana-data:
+  keycloak-data:
+  rabbitmq-data:
+  stages-data:
+  analytics-data:
+  student-service-data:
+  club-service-data:
+  exam-service-data:
